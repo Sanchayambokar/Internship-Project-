@@ -1,72 +1,84 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import "../styles/auth.css";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/auth.css';
 
-function Login() {
+export default function LoginPage() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  function handleSubmit(e) {
     e.preventDefault();
-
     setLoading(true);
-
+    // Replace with your actual login logic
     setTimeout(() => {
       setLoading(false);
-      alert("Connect this to your backend.");
-    }, 1000);
-  };
+      alert('Login logic goes here!');
+    }, 1500);
+  }
 
   return (
-    <main className="auth-wrapper auth-single">
-      <section className="auth-right">
-        <div className="auth-box">
-          <div className="logo">⚡ EnergyTrack</div>
+    <div className="page">
 
-          <h1 className="form-title">Log In</h1>
+      <div className="brand">
+        <Link to="/">⚡ EnergyTrack</Link>
+      </div>
 
-          <form onSubmit={handleSubmit} className="auth-form">
-            <div className="field">
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
+      <div className="card">
+        <h1>Log in</h1>
+        <p className="subtitle">Welcome back. Enter your details below.</p>
 
-            <div className="field">
-              <label htmlFor="password">
-                Password
-                <a href="#" className="small-link">
-                  Forgot password?
-                </a>
-              </label>
-              <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-              />
-            </div>
+        <form onSubmit={handleSubmit}>
 
-            <div className="check-row">
-              <input type="checkbox" id="remember" />
-              <label htmlFor="remember">Keep me logged in</label>
-            </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-            <button type="submit" className="btn-submit" disabled={loading}>
-              {loading ? "Logging in..." : "Log In"}
-            </button>
-          </form>
+          <div className="field">
+            <label htmlFor="password">
+              Password
+              <a href="#" className="label-link">Forgot password?</a>
+            </label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
 
-          <p className="switch-link">
-            Don't have an account? <Link to="/signup">Sign up</Link>
-          </p>
-        </div>
-      </section>
-    </main>
+          <div className="check-row">
+            <input
+              type="checkbox"
+              id="remember"
+              checked={remember}
+              onChange={(e) => setRemember(e.target.checked)}
+            />
+            <label htmlFor="remember">Keep me logged in</label>
+          </div>
+
+          <button type="submit" className="btn-submit" disabled={loading}>
+            {loading ? 'Logging in…' : 'Log In'}
+          </button>
+
+        </form>
+
+        <p className="switch">
+          Don't have an account? <Link to="/signup">Sign up</Link>
+        </p>
+      </div>
+
+    </div>
   );
 }
-
-export default Login;

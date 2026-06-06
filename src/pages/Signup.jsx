@@ -1,154 +1,144 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import "../styles/auth.css";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/auth.css';
 
-function Signup() {
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
+export default function SignupPage() {
+  const [form, setForm] = useState({
+    fname: '',
+    lname: '',
+    email: '',
+    password: '',
+    confirm: '',
+    terms: false,
+  });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const getStrength = (val) => {
-    let score = 0;
+  function handleChange(e) {
+    const { id, value, type, checked } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [id]: type === 'checkbox' ? checked : value,
+    }));
+  }
 
-    if (val.length >= 8) score++;
-    if (/[A-Z]/.test(val)) score++;
-    if (/[0-9]/.test(val)) score++;
-    if (/[^A-Za-z0-9]/.test(val)) score++;
-
-    return score;
-  };
-
-  const score = getStrength(password);
-
-  const labels = ["", "Weak", "Fair", "Good", "Strong"];
-
-  const colors = [
-    "",
-    "#e53e3e",
-    "#dd6b20",
-    "#3182ce",
-    "#38a169",
-  ];
-
-  const handleSubmit = (e) => {
+  function handleSubmit(e) {
     e.preventDefault();
+    setError('');
 
-    if (password !== confirm) {
-      alert("Passwords do not match.");
+    if (form.password !== form.confirm) {
+      setError('Passwords do not match.');
       return;
     }
 
     setLoading(true);
-
+    // Replace with your actual signup logic
     setTimeout(() => {
       setLoading(false);
-      alert("Connect this to your backend.");
-    }, 1000);
-  };
+      alert('Signup logic goes here!');
+    }, 1500);
+  }
 
   return (
-    <main className="auth-wrapper auth-single">
-      <section className="auth-right">
-        <div className="auth-box">
-          <h1 className="form-title">Create your account.</h1>
+    <div className="page">
 
-          <p className="form-sub">
-            Get started with smarter energy insights and track every watt.
-          </p>
+      <div className="brand">
+        <Link to="/">⚡ EnergyTrack</Link>
+      </div>
 
-          <form onSubmit={handleSubmit} className="auth-form">
-            <div className="field-row">
-              <div className="field">
-                <label htmlFor="fname">First Name</label>
-                <input
-                  type="text"
-                  id="fname"
-                  placeholder="Enter your Name"
-                  required
-                />
-              </div>
+      <div className="card">
+        <h1>Create account</h1>
+        <p className="subtitle">Start tracking your electricity usage for free.</p>
 
-              <div className="field">
-                <label htmlFor="lname">Last Name</label>
-                <input
-                  type="text"
-                  id="lname"
-                  placeholder="Enter your Last Name"
-                  required
-                />
-              </div>
-            </div>
+        <form onSubmit={handleSubmit}>
 
+          <div className="row-two">
             <div className="field">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="fname">First name</label>
               <input
-                type="email"
-                id="email"
-                placeholder="you@example.com"
+                id="fname"
+                type="text"
+                placeholder="Jane"
+                value={form.fname}
+                onChange={handleChange}
                 required
               />
             </div>
-
             <div className="field">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="lname">Last name</label>
               <input
-                type="password"
-                id="password"
-                placeholder="Minimum 8 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-
-              <div className="strength-bar">
-                <div
-                  className="strength-fill"
-                  style={{
-                    width: `${score * 25}%`,
-                    background: colors[score] || "#e5e5e5",
-                  }}
-                ></div>
-              </div>
-
-              <span
-                className="strength-label"
-                style={{ color: colors[score] }}
-              >
-                {labels[score]}
-              </span>
-            </div>
-
-            <div className="field">
-              <label htmlFor="confirm">Confirm Password</label>
-              <input
-                type="password"
-                id="confirm"
-                placeholder="Re-enter password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
+                id="lname"
+                type="text"
+                placeholder="Doe"
+                value={form.lname}
+                onChange={handleChange}
                 required
               />
             </div>
+          </div>
 
-            <div className="check-row">
-              <input type="checkbox" id="terms" required />
-              <label htmlFor="terms">
-                I agree to the <a href="#">Terms of Service</a>
-              </label>
-            </div>
+          <div className="field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-            <button type="submit" className="btn-submit" disabled={loading}>
-              {loading ? "Creating account..." : "Create Account"}
-            </button>
-          </form>
+          <div className="field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Minimum 8 characters"
+              value={form.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
 
-          <p className="switch-link">
-            Already have an account? <Link to="/login">Log In</Link>
-          </p>
-        </div>
-      </section>
-    </main>
+          <div className="field">
+            <label htmlFor="confirm">Confirm password</label>
+            <input
+              id="confirm"
+              type="password"
+              placeholder="Re-enter password"
+              value={form.confirm}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          {error && <p className="error-msg">{error}</p>}
+
+          <div className="check-row">
+            <input
+              type="checkbox"
+              id="terms"
+              checked={form.terms}
+              onChange={handleChange}
+              required
+            />
+            <label htmlFor="terms">
+              I agree to the <a href="#">Terms of Service</a>
+            </label>
+          </div>
+
+          <button type="submit" className="btn-submit" disabled={loading}>
+            {loading ? 'Creating account…' : 'Create Account'}
+          </button>
+
+        </form>
+
+        <p className="switch">
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
+      </div>
+
+    </div>
   );
 }
-
-export default Signup;
